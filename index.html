@@ -4,17 +4,70 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>HANDA | 3D Blender & VFX Studio</title>
-  <link rel="stylesheet" href="style.css?v=6" />
+  <link rel="stylesheet" href="style.css?v=7" />
   <link rel="manifest" href="manifest.json" />
   <meta name="theme-color" content="#7c3aed" />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    /* Fix navbar tagline spacing & polish 3D video cards */
+    .nav-tagline {
+      display: none;
+    }
+    @media (min-width: 1280px) {
+      .nav-tagline {
+        display: inline-block;
+        font-size: 10px;
+        opacity: 0.7;
+      }
+    }
+    .p-card-video {
+      width: 100%;
+      height: 165px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-bottom: 14px;
+      display: block;
+      background: #09090d;
+      pointer-events: none;
+    }
+    .studio-stats-strip {
+      max-width: 1280px;
+      margin: 0 auto 70px;
+      padding: 28px 36px;
+      border-radius: 22px;
+      border: 1px solid rgba(124, 58, 237, 0.25);
+      background: rgba(18, 18, 28, 0.92);
+      color: #ffffff;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+    .stat-item span {
+      display: block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      color: #a855f7;
+      margin-bottom: 6px;
+    }
+    .stat-item strong {
+      font-size: 17px;
+      font-weight: 800;
+    }
+    @media (max-width: 900px) {
+      .studio-stats-strip {
+        grid-template-columns: repeat(2, 1fr);
+        padding: 22px;
+        margin: 0 16px 50px;
+      }
+    }
+  </style>
 </head>
 <body>
 
   <!-- 0. FAIL-SAFE STUDIO BOOT PRELOADER -->
   <div class="studio-loader" id="studioLoader">
     <div class="loader-inner">
-      <span class="loader-tag">HANDA OS // 3D VFX ENGINE v4.0</span>
+      <span class="loader-tag">HANDA OS // 3D VFX ENGINE v4.2</span>
       <div class="loader-count" id="loaderCount">00%</div>
       <div class="loader-bar"><div class="loader-bar-fill" id="loaderFill"></div></div>
     </div>
@@ -27,11 +80,12 @@
   <nav class="navbar">
     <div class="nav-left">
       <a href="#" class="brand">HANDA</a>
-      <span class="nav-tagline">3D BLENDER & VFX STUDIO BY ARMAN SINGH HANDA</span>
+      <span class="nav-tagline">3D BLENDER & VFX STUDIO</span>
     </div>
     <ul class="nav-center">
       <li><a href="#scrollyStage">RENDERS ▾</a></li>
-      <li><a href="#workspaceTrigger">PIPELINE ▾</a></li>
+      <li><a href="#breakdown">BREAKDOWN ▾</a></li>
+      <li><a href="#peachShowcase">3 VIDEOS ▾</a></li>
       <li><a href="library.html">VAULT</a></li>
     </ul>
     <div class="nav-right">
@@ -65,7 +119,7 @@
           </div>
         </div>
 
-        <!-- 3D Twisted Ribbon Wave (Morphs on Scroll) -->
+        <!-- 3D Twisted Ribbon Wave -->
         <div class="ribbon-stage" id="ribbonStage">
           <div class="ribbon-track" id="ribbonTrack"></div>
           <div class="ribbon-ruler" id="ribbonRuler">
@@ -74,8 +128,8 @@
         </div>
 
         <div class="hero-bottom-cta" id="heroCta">
-          <p>Ready to experience the 3D renders and<br>explore the full Blender video vault?</p>
-          <a href="library.html" class="btn-pill-purple">OPEN VIDEO LIBRARY</a>
+          <p>Ready to experience all 3 studio renders and<br>explore the full Blender video vault?</p>
+          <a href="library.html" class="btn-pill-purple">OPEN VIDEO LIBRARY (03)</a>
         </div>
       </div>
 
@@ -83,7 +137,6 @@
       <div class="phase-tablet" id="phaseTablet">
         <div class="tablet-layout">
 
-          <!-- Left Editorial Copy -->
           <div class="tablet-copy" id="tabletCopy">
             <span class="mono-label">002 // WORKSPACE</span>
             <h2>CREATE SCENES, RENDER VFX,<br>EXPLORE VAULT.</h2>
@@ -92,12 +145,11 @@
             <div class="divider-line"></div>
             <span class="mono-small">BUILT WITH BLENDER 3D & PYTHON</span>
             <div class="cta-row">
-              <a href="library.html" class="btn-outline-dark">[ WATCH ALL VIDEOS ]</a>
+              <a href="library.html" class="btn-outline-dark">[ WATCH ALL 3 VIDEOS ]</a>
               <a href="#connect" class="btn-ghost-dark">YOUTUBE ↗</a>
             </div>
           </div>
 
-          <!-- Right 3D Tilted Isometric Tablet Board -->
           <div class="tablet-3d-wrapper" id="tabletWrapper">
             <div class="isometric-tablet" id="isoTablet">
 
@@ -109,10 +161,9 @@
 
               <div class="tablet-canvas">
 
-                <!-- Card 1 -->
-                <div class="t-card card-purple" id="card1" onclick="openHomePlayer('video1.mp4', 'Shiva 3D Cinematic VFX — Made by Arman')">
+                <div class="t-card card-purple" id="card1" onclick="openHomePlayer('video1.mp4', '01 // Shiva 3D Cinematic VFX — Made by Arman')">
                   <div class="t-card-top">
-                    <span class="t-tag">FEATURED RENDER</span>
+                    <span class="t-tag">VIDEO 01</span>
                     <span class="t-time">00:44</span>
                   </div>
                   <h4>Shiva 3D Cinematic VFX</h4>
@@ -123,39 +174,36 @@
                   </div>
                 </div>
 
-                <!-- Card 2 -->
-                <div class="t-card card-pink" id="card2" onclick="openSpecModal('vfx')">
+                <div class="t-card card-pink" id="card2" onclick="openHomePlayer('video2.mp4', '02 // Studio 3D Showcase Reel #2')">
                   <div class="t-card-top">
-                    <span class="t-tag">VFX PIPELINE</span>
-                    <span class="t-time">CYCLES</span>
+                    <span class="t-tag">VIDEO 02</span>
+                    <span class="t-time">REEL #2</span>
                   </div>
-                  <h4>Volumetric Lighting & Fog</h4>
-                  <p>Atmospheric mountain depth & procedural shader nodes.</p>
-                  <div class="t-card-footer">
-                    <span>Compositor</span>
-                    <strong>Inspect →</strong>
-                  </div>
-                </div>
-
-                <!-- Card 3 -->
-                <div class="t-card card-blue" id="card3" onclick="openSpecModal('dev')">
-                  <div class="t-card-top">
-                    <span class="t-tag">DEV STACK</span>
-                    <span class="t-time">PYTHON</span>
-                  </div>
-                  <h4>Procedural 3D & Web Vault</h4>
-                  <p>Custom HTML/CSS cinema library built by Arman.</p>
+                  <h4>Studio 3D Showcase #2</h4>
+                  <p>Custom camera motion, lighting passes & VFX edit.</p>
                   <div class="t-card-footer">
                     <span>Handa Studios</span>
-                    <strong>View Stack →</strong>
+                    <strong>▶ Play Now</strong>
                   </div>
                 </div>
 
-                <!-- Card 4 -->
+                <div class="t-card card-blue" id="card3" onclick="openHomePlayer('video3.mp4', '03 // Studio Montage & Edit #3')">
+                  <div class="t-card-top">
+                    <span class="t-tag">VIDEO 03</span>
+                    <span class="t-time">REEL #3</span>
+                  </div>
+                  <h4>Studio Montage & Edit #3</h4>
+                  <p>High-energy sequence & custom transitions by Arman.</p>
+                  <div class="t-card-footer">
+                    <span>Handa Studios</span>
+                    <strong>▶ Play Now</strong>
+                  </div>
+                </div>
+
                 <div class="t-card card-media" id="card4" onclick="window.location.href='library.html'">
                   <img src="bg.png" alt="Shiva 3D Render" />
                   <div class="media-caption">
-                    <span>FULL ARCHIVE</span>
+                    <span>FULL ARCHIVE (3 VIDEOS)</span>
                     <strong>Open Complete Video Library →</strong>
                   </div>
                 </div>
@@ -167,7 +215,6 @@
         </div>
       </div>
 
-      <!-- Bottom Scroll Indicator -->
       <div class="scroll-hint-bar">
         <span id="scrollHintText">↓ SCROLL TO MORPH 3D RIBBON</span>
         <div class="progress-line"><div class="progress-fill" id="progressFill"></div></div>
@@ -203,50 +250,69 @@
     </div>
   </section>
 
-  <!-- 4. 3D TILTED SHOWCASE CARDS -->
+  <!-- 4. ALL 3 STUDIO VIDEOS SHOWCASE (3D TILT CARDS) -->
   <section class="peach-3d-showcase" id="peachShowcase">
     <div class="peach-top-row">
       <div>
-        <span class="mono-label" style="color:#c084fc;">004 // 3D INTERACTIVE SHOWCASE</span>
-        <h2>LAUNCH YOUR 3D<br>VISUAL WORLD.</h2>
+        <span class="mono-label" style="color:#c084fc;">004 // STUDIO VIDEO REELS (03)</span>
+        <h2>WATCH ALL 3D & VFX<br>CREATIONS LIVE.</h2>
       </div>
-      <p>Tilted 3D studio cards crafted for your Blender renders, VFX reels, and vault.</p>
+      <p>Click any video card below to watch it in Cinema Mode, or open the full vault for filters and specs.</p>
     </div>
 
     <div class="peach-cards-fan">
-      <div class="p-3d-card" onclick="openHomePlayer('video1.mp4', 'Shiva 3D Cinematic VFX — Arman Singh Handa')">
+      <!-- VIDEO 1 -->
+      <div class="p-3d-card tilt-card" onclick="openHomePlayer('video1.mp4', '01 // Shiva 3D Cinematic VFX — Arman Singh Handa')">
         <img src="bg.png" alt="Shiva 3D Render" class="p-card-img" />
-        <span class="p-pill">3D CINEMATIC</span>
-        <h3>Shiva 3D VFX Reel</h3>
+        <span class="p-pill">▶ VIDEO 01 • 3D VFX</span>
+        <h3>Shiva 3D Cinematic VFX</h3>
         <p>Volumetric fog, glowing eyes, and fire simulation rendered in Blender.</p>
       </div>
 
-      <div class="p-3d-card" onclick="openSpecModal('vfx')">
-        <div class="p-card-img" style="background: linear-gradient(135deg, #4f46e5, #ec4899); display:flex; align-items:center; justify-content:center; font-family:'JetBrains Mono', monospace; font-weight:700;">
-          CYCLES • SHADERS
-        </div>
-        <span class="p-pill">PIPELINE</span>
-        <h3>Lighting & Atmosphere</h3>
-        <p>Depth fog, mist pass, and procedural shader nodes in action.</p>
+      <!-- VIDEO 2 -->
+      <div class="p-3d-card tilt-card" onclick="openHomePlayer('video2.mp4', '02 // Studio 3D Showcase Reel #2')">
+        <video src="video2.mp4#t=0.5" muted preload="metadata" class="p-card-video"></video>
+        <span class="p-pill">▶ VIDEO 02 • SHOWCASE</span>
+        <h3>Studio 3D Showcase #2</h3>
+        <p>Custom camera framing, lighting passes, and VFX edit by Arman.</p>
       </div>
 
-      <div class="p-3d-card" onclick="window.location.href='library.html'">
-        <div class="p-card-img" style="background: linear-gradient(135deg, #0ea5e9, #7c3aed); display:flex; align-items:center; justify-content:center; font-family:'JetBrains Mono', monospace; font-weight:700;">
-          VAULT // ARCHIVE
-        </div>
-        <span class="p-pill">FULL LIBRARY</span>
-        <h3>Explore All Renders</h3>
-        <p>Open the complete 3D video library and watch renders in cinema mode.</p>
+      <!-- VIDEO 3 -->
+      <div class="p-3d-card tilt-card" onclick="openHomePlayer('video3.mp4', '03 // Studio Montage & Edit #3')">
+        <video src="video3.mp4#t=0.5" muted preload="metadata" class="p-card-video"></video>
+        <span class="p-pill">▶ VIDEO 03 • MONTAGE</span>
+        <h3>Studio Montage & Edit #3</h3>
+        <p>High-energy visual sequence and custom transitions crafted by Arman.</p>
       </div>
     </div>
   </section>
 
-  <!-- 5. MINIMAL STUDIO FOOTER -->
+  <!-- 5. STUDIO SPECS & CREATOR STRIP -->
+  <section class="studio-stats-strip">
+    <div class="stat-item">
+      <span>CREATOR & DEV</span>
+      <strong>Arman Singh Handa</strong>
+    </div>
+    <div class="stat-item">
+      <span>3D & VFX ENGINE</span>
+      <strong>Blender 3D + Cycles</strong>
+    </div>
+    <div class="stat-item">
+      <span>ARCHIVE STATUS</span>
+      <strong>03 Renders Live</strong>
+    </div>
+    <div class="stat-item">
+      <span>MOBILE APP</span>
+      <strong>Android APK Ready</strong>
+    </div>
+  </section>
+
+  <!-- 6. MINIMAL STUDIO FOOTER -->
   <footer class="studio-footer" id="connect">
     <div class="footer-inner">
       <div class="brand">HANDA STUDIOS</div>
       <div class="footer-links">
-        <a href="library.html">3D Video Library</a>
+        <a href="library.html">3D Video Library (3)</a>
         <a href="https://youtube.com" target="_blank">YouTube (@Hunterzzff)</a>
         <a href="https://instagram.com" target="_blank">Instagram (@itz_armanx47)</a>
       </div>
@@ -254,7 +320,7 @@
     </div>
   </footer>
 
-  <!-- 6. CENTER SCREEN CINEMA & SPECS POPUP MODAL -->
+  <!-- 7. CENTER SCREEN CINEMA & SPECS POPUP MODAL -->
   <div class="studio-modal" id="studioModal" onclick="if(event.target===this) closeStudioModal()">
     <div class="studio-modal-box">
       <div class="modal-bar">
@@ -265,7 +331,7 @@
     </div>
   </div>
 
-  <!-- 7. ALL-IN-ONE INTERACTIVE ENGINE -->
+  <!-- 8. ALL-IN-ONE INTERACTIVE ENGINE -->
   <script>
     // A. Dark / Light Mode Toggle
     const themeBtn = document.getElementById('themeBtn');
@@ -376,7 +442,7 @@
       });
 
       if (scrollProgress > 0.85) {
-        scrollHintText.textContent = '✓ WORKSPACE LOCKED — CLICK ANY CARD TO INSPECT';
+        scrollHintText.textContent = '✓ WORKSPACE LOCKED — CLICK ANY CARD TO PLAY';
       } else if (scrollProgress > 0.3) {
         scrollHintText.textContent = '↓ KEEP SCROLLING TO DROP 3D CARDS';
       } else {
@@ -406,38 +472,7 @@
 
     function openHomePlayer(videoSrc, title) {
       modalHeading.textContent = title;
-      modalBody.innerHTML = `<video src="${videoSrc}" controls autoplay style="width:100%; max-height:70vh; display:block; background:#000;"></video>`;
-      studioModal.classList.add('active');
-    }
-
-    function openSpecModal(type) {
-      if (type === 'vfx') {
-        modalHeading.textContent = 'VFX PIPELINE // BLENDER 3D BREAKDOWN';
-        modalBody.innerHTML = `
-          <div class="spec-popup">
-            <h3>🔱 Shiva 3D Scene Architecture</h3>
-            <ul>
-              <li><span>3D Software</span><strong>Blender 3D (Modeling & Rigging)</strong></li>
-              <li><span>Lighting & Fog</span><strong>Principled Volume + Mist Pass</strong></li>
-              <li><span>Fire & Energy</span><strong>Procedural Shader Nodes & Glow</strong></li>
-              <li><span>Post-Processing</span><strong>Blender Compositor & Color Grade</strong></li>
-            </ul>
-            <a href="library.html" class="modal-cta">Watch Full Render in Vault →</a>
-          </div>`;
-      } else {
-        modalHeading.textContent = 'WORKSTATION & CODE STACK // ARMAN';
-        modalBody.innerHTML = `
-          <div class="spec-popup">
-            <h3>⚡ Hardware & Engineering Stack</h3>
-            <ul>
-              <li><span>Processor & GPU</span><strong>Intel Core i5 + NVIDIA GT 730 4GB</strong></li>
-              <li><span>Memory & Storage</span><strong>8GB DDR3 RAM + 120GB OSCOO SSD + HDD</strong></li>
-              <li><span>Web Architecture</span><strong>HTML5, CSS3 3D Transforms & JS</strong></li>
-              <li><span>Programming</span><strong>Python Scripting & Automation</strong></li>
-            </ul>
-            <a href="library.html" class="modal-cta">Explore All Projects →</a>
-          </div>`;
-      }
+      modalBody.innerHTML = `<video src="${videoSrc}" controls autoplay style="width:100%; max-height:72vh; display:block; background:#000;"></video>`;
       studioModal.classList.add('active');
     }
 
@@ -450,7 +485,7 @@
       if (e.key === 'Escape') closeStudioModal();
     });
 
-    // E. Fail-Safe Studio Boot Preloader (Never gets stuck at 00%!)
+    // E. Fail-Safe Studio Boot Preloader
     let loadPct = 0;
     const loaderEl = document.getElementById('studioLoader');
     const loaderCount = document.getElementById('loaderCount');
@@ -554,7 +589,20 @@
       }, { passive: true });
     }
 
-    // I. Direct APK Download for [ 📲 GET APP ]
+    // I. Interactive 3D Mouse Tilt on Video Cards
+    document.querySelectorAll('.tilt-card').forEach(card => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        card.style.transform = `perspective(900px) rotateY(${x * 16}deg) rotateX(${-y * 16}deg) translateY(-8px)`;
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = '';
+      });
+    });
+
+    // J. Direct APK Download for [ 📲 GET APP ]
     function installHandaApp() {
       const apkUrl = 'handa-studios.apk';
       modalHeading.textContent = 'HANDA STUDIOS BY ARMAN // ANDROID APK';
