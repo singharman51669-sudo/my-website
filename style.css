@@ -705,4 +705,45 @@ body.dark-mode .compare-header p { color: #a1a1aa; }
     padding: 32px 18px;
     border-radius: 20px;
   }
+}.contact-section {
+  max-width: 720px;
+  margin: 60px auto;
+  padding: 32px 24px;
+  text-align: center;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.contact-section h2 {
+  margin-bottom: 10px;
+  font-size: 1.8rem;
+}
+
+.contact-section p {
+  opacity: 0.85;
+  margin-bottom: 24px;
+}
+
+.contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+}
+
+.contact-btn {
+  display: inline-block;
+  padding: 12px 20px;
+  border-radius: 10px;
+  text-decoration: none;
+  font-weight: 600;
+  background: #ffffff;
+  color: #111111;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.contact-btn:hover {
+  transform: translateY(-2px);
+  opacity: 0.92;
 }
