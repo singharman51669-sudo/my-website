@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="google-site-verification" content="DwJtuNYvePSZ5Yy7E0KjX6mMVOlAtySsPD7ApV7ir9s" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Arman-site | 3D Blender & VFX Studio</title>
+  <title>armanxbuilds | 3D Blender & VFX Studio</title>
   <link rel="stylesheet" href="style.css?v=7" />
   <link rel="manifest" href="manifest.json" />
   <meta name="theme-color" content="#7c3aed" />
@@ -321,20 +321,47 @@
     </div>
   </footer>
 <section id="contact" class="contact-section">
+  <section id="contact" class="contact-section">
   <h2>Work With Me</h2>
-  <p>Video editing, 3D/VFX, ya website design ke liye direct message ya email karein.</p>
+  <p>For video editing, 3D/VFX, and custom web development, reach out via email or Instagram.</p>
 
   <div class="contact-links">
-    <!-- Apna naya business email yahan daalein -->
-    <a href="https://mail.google.com/mail/?view=cm&fs=1&to=armanhanda.work@gmail.com&su=Project%20Inquiry" target="_blank" rel="noopener" class="contact-btn">
-  📧 Email Business Account
-</a>
+    <a
+      href="https://mail.google.com/mail/?view=cm&fs=1&to=armanhanda.work@gmail.com&su=Project%20Inquiry"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="contact-btn"
+    >
+      Email Business Account
+    </a>
 
-    <!-- Apna Instagram username yahan daalein -->
-    <a href="https://instagram.com/armanxbuilds" target="_blank" rel="noopener" class="contact-btn">
-      📸 Instagram DM
+    <button type="button" id="copy-email-btn" class="contact-btn secondary-btn">
+      Copy Email
+    </button>
+
+    <a
+      href="https://instagram.com/armanxbuilds"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="contact-btn secondary-btn"
+    >
+      Instagram DM
     </a>
   </div>
+</section>
+
+<script>
+  const copyBtn = document.getElementById("copy-email-btn");
+  if (copyBtn) {
+    copyBtn.addEventListener("click", () => {
+      navigator.clipboard.writeText("armanhanda.work@gmail.com");
+      copyBtn.textContent = "Copied!";
+      setTimeout(() => {
+        copyBtn.textContent = "Copy Email";
+      }, 1800);
+    });
+  }
+</script>
 </section>
   <!-- 7. CENTER SCREEN CINEMA & SPECS POPUP MODAL -->
   <div class="studio-modal" id="studioModal" onclick="if(event.target===this) closeStudioModal()">
