@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VAULT | Handa Studios 3D Video Library</title>
+  <title>ARMANX BUILDS | Creative Video Vault</title>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
   <style>
     * {
@@ -443,6 +443,16 @@
       .vault-nav { padding: 12px 16px; }
       .container { padding: 20px 16px 60px; }
     }
+
+    /* ARMANX BUILDS cinematic palette */
+    body{background:#050a12!important;color:#f4f7fb!important;background-image:linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px)!important;background-size:110px 110px!important}
+    .vault-nav{background:rgba(4,9,17,.88)!important;border-bottom:1px solid rgba(232,183,94,.2)!important}
+    .back-link,.brand-title,.nav-btn{color:#edf4fa!important;border-color:rgba(232,183,94,.35)!important}
+    .back-link:hover,.nav-btn:hover{background:#e8b75e!important;color:#07101b!important}
+    .status-pill,.featured-badge{color:#f5d89e!important;background:rgba(232,183,94,.13)!important;border:1px solid rgba(232,183,94,.28)!important}
+    .featured-card{border-color:rgba(85,196,255,.3)!important;box-shadow:0 28px 75px #0009!important}
+    .featured-overlay{background:linear-gradient(90deg,rgba(4,9,17,.95),rgba(4,9,17,.65) 60%,rgba(4,9,17,.22))!important}
+    .featured-overlay h1{color:#fff!important}.sub-meta{color:#9db1c5!important}
   </style>
 </head>
 <body>
@@ -450,7 +460,7 @@
   <nav class="vault-nav">
     <div class="nav-left">
       <a href="index.html" class="back-link">← HOME</a>
-      <span class="brand-title">HANDA STUDIOS</span>
+      <span class="brand-title">ARMANX BUILDS</span>
     </div>
     <span class="status-pill">● 3 RENDERS ONLINE // VAULT</span>
     <button id="vaultThemeBtn" class="nav-btn" onclick="toggleVaultTheme()">[ ☾ DARK ]</button>
@@ -514,7 +524,7 @@
           <span class="v-tag-badge">VIDEO 02</span>
         </div>
         <div class="v-body">
-          <div class="v-meta">HANDA STUDIOS • 3D & VFX</div>
+          <div class="v-meta">ARMANX BUILDS • 3D & VFX</div>
           <h3>VEERBHADRA #1</h3>
           <p>Custom camera motion, lighting passes, and VFX edit by Arman.</p>
         </div>
@@ -540,7 +550,7 @@
   <div class="cinema-modal" id="cinemaModal" onclick="if(event.target===this) closeCinema()">
     <div class="cinema-box">
       <div class="cinema-bar">
-        <span id="cinemaTitle">HANDA STUDIOS // CINEMA</span>
+        <span id="cinemaTitle">ARMANX BUILDS // CINEMA</span>
         <button onclick="closeCinema()">✕ CLOSE</button>
       </div>
       <div id="cinemaBody"></div>

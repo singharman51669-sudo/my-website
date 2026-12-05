@@ -747,3 +747,10 @@ body.dark-mode .compare-header p { color: #a1a1aa; }
   transform: translateY(-2px);
   opacity: 0.92;
 }
+/* ARMANX BUILDS — GOLD + ELECTRIC BLUE CINEMATIC OVERRIDES */
+:root{--armx-gold:#e8b75e;--armx-blue:#55c4ff}
+body.dark-mode{background:#050a12!important;color:#f4f7fb!important}
+body.dark-mode .navbar{background:rgba(4,9,17,.86)!important}
+.btn-pill-purple,.modal-cta{background:linear-gradient(110deg,#f4d18b,#d69a3f 48%,#52bfff)!important;color:#06101a!important}
+.mono-label,.mono-sub{color:var(--armx-gold)!important}
+.progress-fill,.loader-bar-fill{background:linear-gradient(90deg,var(--armx-gold),#fff0c9,var(--armx-blue))!important}
