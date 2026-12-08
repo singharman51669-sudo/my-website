@@ -27,7 +27,37 @@ export default defineConfig(() => {
           }
         },
       },
+      {
+        name: 'standalone-importmap-support',
+        configureServer(server) {
+          server.middlewares.use((req, res, next) => {
+            const url = (req.url || '').split('?')[0];
+            if (url === '/' || url === '/index.html') {
+              const htmlPath = path.resolve(__dirname, 'index.html');
+              const html = fs.readFileSync(htmlPath, 'utf-8');
+              res.statusCode = 200;
+              res.setHeader('Content-Type', 'text/html; charset=utf-8');
+              res.end(html);
+              return;
+            }
+            next();
+          });
+        },
+        closeBundle(error?: Error): void {
+          if (error) return;
+          const distHtml = path.resolve(__dirname, 'dist/index.html');
+          const srcHtml = path.resolve(__dirname, 'index.html');
+          if (fs.existsSync(path.dirname(distHtml)) && fs.existsSync(srcHtml)) {
+            fs.copyFileSync(srcHtml, distHtml);
+          }
+        },
+      },
     ],
+    build: {
+      rolldownOptions: {
+        external: [/^three($|\/)/],
+      },
+    },
     resolve: {
       alias: {
         '@': path.resolve(__dirname, '.'),
